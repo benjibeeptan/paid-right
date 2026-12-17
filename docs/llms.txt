@@ -1,6 +1,6 @@
 # Paid Right
 
-> Free pay checker for Australian casual workers aged 15 to 20 in retail and fast food. It compares your shifts with the minimum rates in the General Retail Industry Award [MA000004] and the Fast Food Industry Award [MA000003], including the junior pay changes from 1 December 2026. Runs in the browser; what users enter is never sent anywhere, and only anonymous visit counts are kept.
+> Free pay checker for Australian casual workers aged 15 to 20 in retail and fast food. It compares your shifts with the minimum rates in the General Retail Industry Award [MA000004] and the Fast Food Industry Award [MA000003], including the junior pay changes from 1 December 2026. Runs in the browser; no data is collected.
 
 Rates are copied from the official award schedules on awards.fairwork.gov.au (consolidated to 1 December 2026) and apply to shifts from 1 July 2026 to 30 June 2027. Last checked 2026-12-17. Not affiliated with the Fair Work Ombudsman. If anything differs from the award, the award applies.
 

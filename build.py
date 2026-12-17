@@ -77,9 +77,8 @@ def foot(depth):
 <footer class="site"><div class="wrap">
 <p><strong>Paid Right</strong> is a free checking tool, not legal advice. It is not run by or connected to the Fair Work Ombudsman or the Fair Work Commission. If anything here differs from the award, the award applies.</p>
 <p>Rates copied from the official award schedules on awards.fairwork.gov.au (consolidated to 1 December 2026). Last checked {UPDATED_TEXT}. <a href="{pre}./#sources">Sources</a></p>
-<p>Made by <a href="https://benjibeeptan.github.io/">Benjamin Tan</a> in Sydney. Spot a mistake? <a href="https://github.com/benjibeeptan/paid-right/issues">Report it on GitHub</a>. <a href="https://benjibeeptan.github.io/privacy/">Privacy</a>.</p>
+<p>Made by <a href="https://benjibeeptan.github.io/">Benjamin Tan</a> in Sydney. Spot a mistake? <a href="https://github.com/benjibeeptan/paid-right/issues">Report it on GitHub</a>.</p>
 </div></footer>
-<script src="/analytics.js" defer></script>
 </body>
 </html>
 """
@@ -120,7 +119,7 @@ HOME_FAQ = [
     ("What should I do if I think I've been underpaid?",
      "Start by asking your manager or payroll to check, in writing. The checker writes a polite message you can copy. If it isn't fixed, you can contact the Fair Work Ombudsman on 13 13 94 or use their online help, and Youth Law Australia gives free legal help to people under 25."),
     ("Does Paid Right save or send my information?",
-     "No. Everything runs in your browser. Your shifts are saved only on your own device so they are still there next time, and the Start again button deletes them. The site keeps an anonymous count of visits, with no cookies, and never sees your shifts or pay."),
+     "No. Everything runs in your browser. Your shifts are saved only on your own device so they are still there next time, and the Start again button deletes them."),
 ]
 
 # ---------- index ----------
@@ -383,7 +382,7 @@ def build_extras(slugs):
         + f"Sitemap: {BASE}sitemap.xml\n")
     llms = f"""# Paid Right
 
-> Free pay checker for Australian casual workers aged 15 to 20 in retail and fast food. It compares your shifts with the minimum rates in the General Retail Industry Award [MA000004] and the Fast Food Industry Award [MA000003], including the junior pay changes from 1 December 2026. Runs in the browser; what users enter is never sent anywhere, and only anonymous visit counts are kept.
+> Free pay checker for Australian casual workers aged 15 to 20 in retail and fast food. It compares your shifts with the minimum rates in the General Retail Industry Award [MA000004] and the Fast Food Industry Award [MA000003], including the junior pay changes from 1 December 2026. Runs in the browser; no data is collected.
 
 Rates are copied from the official award schedules on awards.fairwork.gov.au (consolidated to 1 December 2026) and apply to shifts from 1 July 2026 to 30 June 2027. Last checked {UPDATED}. Not affiliated with the Fair Work Ombudsman. If anything differs from the award, the award applies.
 
