@@ -415,6 +415,7 @@ Rates are copied from the official award schedules on awards.fairwork.gov.au (co
     (DIST / "llms.txt").write_text(llms)
     (DIST / "icon.svg").write_text('<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><rect width="64" height="64" rx="14" fill="#16201b"/><path d="M18 33l9 9 19-20" fill="none" stroke="#7fd3a6" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/></svg>')
     (DIST / ".nojekyll").write_text("")
+    (DIST / "39550a697225507e081af20f7cc47831.txt").write_text("39550a697225507e081af20f7cc47831")  # IndexNow key, lets Bing and others index new pages quickly
     (DIST / "404.html").write_text(head("Page not found | Paid Right", "This page doesn't exist.", "404.html", [], 0).replace('<meta name="robots" content="index, follow, max-snippet:-1">', '<meta name="robots" content="noindex">')
                                    + '<h1>Page not found</h1><p><a href="/paid-right/">Go to the pay checker</a></p>' + foot(0).replace('href="./#sources"', 'href="/paid-right/#sources"'))
 
