@@ -31,7 +31,7 @@ def rate(award, level, key, col):
 FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
         '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">')
 
-AUTHOR = {"@type": "Person", "name": "Ben Tan", "url": "https://github.com/benjibeeptan"}
+AUTHOR = {"@type": "Person", "@id": "https://benjibeeptan.github.io/#ben", "name": "Benjamin Tan", "url": "https://benjibeeptan.github.io/", "sameAs": ["https://github.com/benjibeeptan"]}
 
 def head(title, desc, path, jsonld, depth):
     pre = "../" * depth
@@ -46,7 +46,7 @@ def head(title, desc, path, jsonld, depth):
 <meta name="description" content="{esc(desc)}">
 <link rel="canonical" href="{url}">
 <meta name="robots" content="index, follow, max-snippet:-1">
-<meta name="author" content="Ben Tan">
+<meta name="author" content="Benjamin Tan">
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Paid Right">
 <meta property="og:title" content="{esc(title)}">
@@ -77,7 +77,7 @@ def foot(depth):
 <footer class="site"><div class="wrap">
 <p><strong>Paid Right</strong> is a free checking tool, not legal advice. It is not run by or connected to the Fair Work Ombudsman or the Fair Work Commission. If anything here differs from the award, the award applies.</p>
 <p>Rates copied from the official award schedules on awards.fairwork.gov.au (consolidated to 1 December 2026). Last checked {UPDATED_TEXT}. <a href="{pre}./#sources">Sources</a></p>
-<p>Made by <a href="https://github.com/benjibeeptan">Ben Tan</a> in Sydney. Spot a mistake? <a href="https://github.com/benjibeeptan/paid-right/issues">Report it on GitHub</a>.</p>
+<p>Made by <a href="https://benjibeeptan.github.io/">Benjamin Tan</a> in Sydney. Spot a mistake? <a href="https://github.com/benjibeeptan/paid-right/issues">Report it on GitHub</a>.</p>
 </div></footer>
 </body>
 </html>
