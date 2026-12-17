@@ -126,7 +126,7 @@
     const withinSchoolWindow = s >= 15 * 60 && s + length <= 18 * 60 + 30 && length < 1440;
     if (person.award === "retail" && person.schoolStudent && dow0 >= 1 && dow0 <= 5 && withinSchoolWindow && !paid.some(m => m.holiday)) {
       minMins = 90;
-      issues.push({ type: "info", text: "As a high school student working between 3 pm and 6:30 pm on a school day, your minimum shift can be 1.5 hours instead of 3, but only if you and a parent agreed to it." });
+      issues.push({ type: "info", text: "Counted with the 1.5-hour minimum for high school students working between 3 pm and 6:30 pm on a school day, because you said a parent agreed. If this was during school holidays, the minimum is 3 hours: untick that box." });
     }
     let topUp = null;
     if (paid.length < minMins) {

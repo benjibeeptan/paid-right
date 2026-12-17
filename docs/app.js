@@ -68,6 +68,7 @@
     $("[name=end]", box).value = d.end || "";
     $("[name=break]", box).value = d.breakMins != null ? d.breakMins : 0;
     $("[name=ph]", box).checked = !!d.publicHoliday;
+    if (d.manual === "on" || d.manual === "off") $("[name=ph]", box).dataset.manual = d.manual;
     $("[data-remove]", box).addEventListener("click", () => {
       box.remove();
       if (!shiftsEl.children.length) addShift();
@@ -89,6 +90,7 @@
       end: $("[name=end]", b).value,
       breakMins: +$("[name=break]", b).value || 0,
       publicHoliday: $("[name=ph]", b).checked,
+      manual: $("[name=ph]", b).dataset.manual || "",
     }));
   }
 
@@ -120,7 +122,8 @@
   function autoHoliday(box, state) {
     const date = $("[name=date]", box).value;
     const known = (R.holidays[state] || []).find(h => h[0] === date && !h[1]);
-    if (known) $("[name=ph]", box).checked = true;
+    const ph = $("[name=ph]", box);
+    if (known && !ph.checked && !ph.dataset.manual) { ph.checked = true; ph.dataset.auto = "1"; }
   }
 
   function update() {
@@ -236,10 +239,13 @@ Thanks!`;
 
   // Events
   form.addEventListener("input", (e) => {
+    // The user's own tick or untick wins over the automatic holiday list.
+    if (e.target.name === "ph") { delete e.target.dataset.auto; e.target.dataset.manual = e.target.checked ? "on" : "off"; }
     if (e.target.name === "date" || e.target.id === "state") {
       // a new date or state can change which days are holidays: clear auto ticks first
-      if (e.target.name === "date") $("[name=ph]", e.target.closest(".shift")).checked = false;
-      if (e.target.id === "state") [...shiftsEl.children].forEach(b => { $("[name=ph]", b).checked = false; });
+      const clearAuto = (b) => { const ph = $("[name=ph]", b); if (ph.dataset.auto) { ph.checked = false; delete ph.dataset.auto; } };
+      if (e.target.name === "date") { const b = e.target.closest(".shift"); delete $("[name=ph]", b).dataset.manual; clearAuto(b); }
+      if (e.target.id === "state") [...shiftsEl.children].forEach(clearAuto);
     }
     update();
   });

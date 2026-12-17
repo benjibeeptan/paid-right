@@ -3,7 +3,8 @@
 import json, shutil, subprocess, html, pathlib, datetime
 
 ROOT = pathlib.Path(__file__).parent
-SRC, DIST = ROOT / "src", ROOT / "dist"
+SRC, OUT = ROOT / "src", ROOT / "docs"
+DIST = ROOT / ".build-tmp"
 BASE = "https://benjibeeptan.github.io/paid-right/"
 UPDATED = "2026-12-17"
 UPDATED_TEXT = "17 December 2026"
@@ -167,7 +168,7 @@ def build_index():
     <label for="long">Have you worked for this employer for more than 6 months?</label>
     <select id="long"><option value="no">No, 6 months or less</option><option value="yes">Yes, more than 6 months</option></select>
   </div>
-  <div id="student-wrap"><label class="check"><input type="checkbox" id="student"> I'm a full-time high school student</label></div>
+  <div id="student-wrap"><label class="check"><input type="checkbox" id="student"><span>I'm a full-time high school student, and a parent or guardian agreed I can work after-school shifts shorter than 3 hours <span class="hint">(only counts on school days, not in the holidays)</span></span></label></div>
   <div class="base" aria-live="polite">Your minimum casual rate for normal hours: <b id="base-rate">–</b><br><span class="hint" id="base-extra"></span></div>
   <div class="notice" id="rise" hidden><strong>Your December pay rise.</strong> <span id="rise-text"></span></div>
 </section>
@@ -419,13 +420,16 @@ Rates are copied from the official award schedules on awards.fairwork.gov.au (co
 
 def build_images():
     from PIL import Image, ImageDraw, ImageFont
-    brico = "/tmp/fonts/brico.ttf"
+    def font(path, size):
+        try: return ImageFont.truetype(str(path), size)
+        except OSError: return ImageFont.load_default(size)
+    brico = ROOT / "assets" / "BricolageGrotesque-ExtraBold.ttf"
     img = Image.new("RGB", (1200, 630), "#f5f2ea")
     d = ImageDraw.Draw(img)
     d.rounded_rectangle((70, 70, 170, 170), 22, fill="#16201b")
     d.line([(98, 122), (114, 138), (144, 104)], fill="#7fd3a6", width=12, joint="curve")
-    f1 = ImageFont.truetype(brico, 96); f2 = ImageFont.truetype(brico, 40)
-    f3 = ImageFont.truetype("/usr/share/fonts/truetype/dejavu/DejaVuSans.ttf", 30)
+    f1 = font(brico, 96); f2 = font(brico, 40)
+    f3 = font("DejaVuSans.ttf", 30)
     d.text((200, 78), "Paid Right?", font=f1, fill="#16201b")
     d.text((72, 250), "Check your casual pay in two minutes.", font=f2, fill="#16201b")
     d.text((72, 310), "Retail and fast food award rates for ages 15 to 20,", font=f3, fill="#4b5550")
@@ -448,7 +452,9 @@ def main():
     slugs = [build_rates("retail"), build_rates("fastfood"), build_december()]
     build_extras(slugs)
     build_images()
-    print("built", sorted(str(p.relative_to(DIST)) for p in DIST.rglob("*") if p.is_file()))
+    if OUT.exists(): shutil.rmtree(OUT)
+    DIST.rename(OUT)
+    print("built", sorted(str(p.relative_to(OUT)) for p in OUT.rglob("*") if p.is_file()))
 
 if __name__ == "__main__":
     main()
