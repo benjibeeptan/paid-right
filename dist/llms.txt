@@ -1,0 +1,31 @@
+# Paid Right
+
+> Free pay checker for Australian casual workers aged 15 to 20 in retail and fast food. It compares your shifts with the minimum rates in the General Retail Industry Award [MA000004] and the Fast Food Industry Award [MA000003], including the junior pay changes from 1 December 2026. Runs in the browser; no data is collected.
+
+Rates are copied from the official award schedules on awards.fairwork.gov.au (consolidated to 1 December 2026) and apply to shifts from 1 July 2026 to 30 June 2027. Last checked 2026-12-17. Not affiliated with the Fair Work Ombudsman. If anything differs from the award, the award applies.
+
+## Key facts (casual, Level 1, from 1 July 2026, including 25% casual loading)
+
+- Retail, under 16: $15.64/hour normal, $21.89 Sunday, $31.28 public holiday
+- Retail, 16: $17.39/hour normal, $20.87 Saturday, $24.34 Sunday, $34.78 public holiday
+- Retail, 17: $20.86/hour normal, $29.21 Sunday
+- Retail, adult: $34.76/hour normal, $48.67 Sunday, $69.53 public holiday
+- Fast food, under 16: $13.90/hour normal, $16.68 weekend
+- Fast food, 16: $17.39/hour normal, $20.87 weekend
+- Retail casual penalties: 150% weekdays after 6 pm and Saturday, 175% Sunday, 250% public holiday
+- Fast food casual penalties: 135% weekdays 10 pm to midnight, 140% midnight to 6 am, 150% Saturday, 150% Sunday (Level 1) or 175% (Levels 2 and 3), 250% public holiday
+- Minimum casual shift: 3 hours (Retail allows 1.5 hours for school students 3 to 6:30 pm on school days with parent agreement)
+- From the first full pay period on or after 1 December 2026, 18 to 20 year olds with more than 6 months at their employer get higher junior rates (Retail Levels 1 to 3 and Fast Food), phasing to the adult rate by 1 July 2029
+
+## Pages
+
+- [Casual pay checker](https://benjibeeptan.github.io/paid-right/): enter shifts and see the minimum pay and how it compares with your payslip
+- [Retail Award casual pay rates by age](https://benjibeeptan.github.io/paid-right/retail-award-casual-pay-rates/): full tables for Levels 1 to 3
+- [Fast Food Award casual pay rates by age](https://benjibeeptan.github.io/paid-right/fast-food-award-casual-pay-rates/): full tables for Levels 1, 2 and 3
+- [December 2026 junior pay rise](https://benjibeeptan.github.io/paid-right/december-2026-junior-pay-rise/): before and after rates and the phase-in schedule
+
+## Sources
+
+- [General Retail Industry Award 2020](https://awards.fairwork.gov.au/MA000004.html)
+- [Fast Food Industry Award 2020](https://awards.fairwork.gov.au/MA000003.html)
+- [Fair Work Ombudsman: junior wage changes](https://www.fairwork.gov.au/newsroom/news/junior-wage-changes-to-retail-fast-food-and-pharmacy-awards)
