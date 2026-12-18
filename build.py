@@ -29,7 +29,7 @@ def rate(award, level, key, col):
     return a["levels"][level]["rates"][key][a["columns"].index(col)]
 
 FONT = ('<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>'
-        '<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,700;12..96,800&display=swap" rel="stylesheet">')
+        '<link href="https://fonts.googleapis.com/css2?family=Anybody:wdth,wght@50..150,400..900&family=Schibsted+Grotesk:ital,wght@0,400..800;1,400..800&family=Nanum+Pen+Script&display=swap" rel="stylesheet">')
 
 AUTHOR = {"@type": "Person", "@id": "https://benjibeeptan.github.io/#ben", "name": "Benjamin Tan", "url": "https://benjibeeptan.github.io/", "sameAs": ["https://github.com/benjibeeptan"]}
 
@@ -56,7 +56,7 @@ def head(title, desc, path, jsonld, depth):
 <meta property="og:image:width" content="1200"><meta property="og:image:height" content="630">
 <meta property="og:locale" content="en_AU">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#16201b">
+<meta name="theme-color" content="#2232d6">
 <link rel="icon" href="{pre}icon.svg" type="image/svg+xml">
 <link rel="apple-touch-icon" href="{pre}icon-180.png">
 {FONT}
@@ -142,8 +142,9 @@ def build_index():
     state_opts = "".join(f'<option value="{k}">{v}</option>' for k, v in states)
     age_opts = "".join(f'<option value="{a}"{" selected" if a == 16 else ""}>{"15 or under" if a == 15 else ("21 or over" if a == 21 else a)}</option>' for a in range(15, 22))
     body = f"""
-<h1>Were you paid right?</h1>
+<h1>Were you <span class="hl">paid right?</span></h1>
 <p class="lede">Check your casual pay against the Retail or Fast Food award in about two minutes. Built for workers aged 15 to 20. Nothing you type leaves your phone.</p>
+<p class="note" aria-hidden="true" style="margin:0 0 6px">grab your payslip, then start below</p>
 
 <div class="notice"><strong>New from 1 December 2026:</strong> if you're 18 to 20 and have worked at the same retail or fast food job for more than 6 months, your minimum pay went up. <a href="december-2026-junior-pay-rise/">See how much</a>.</div>
 
